@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Usuario e Iniciales</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; line-height: 1.6; }
+        .container { max-width: 400px; background: #f4f4f9; padding: 20px; border-radius: 8px; }
+        input { width: 100%; padding: 8px; margin: 10px 0; display: block; }
+        button { background-color: #007bff; color: white; border: none; padding: 10px; cursor: pointer; width: 100%; }
+        #resultado { margin-top: 20px; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Registro de Usuario</h2>
+    
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" placeholder="Ej: Juan">
+    
+    <label for="apellido">Apellido:</label>
+    <input type="text" id="apellido" placeholder="Ej: Lopez">
+    
+    <button onclick="generarDatos()">Generar</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+    function generarDatos() {
+        // 1. Obtener los valores de los inputs
+        const nombre = document.getElementById('nombre').value.trim();
+        const apellido = document.getElementById('apellido').value.trim();
+
+        if (nombre === "" || apellido === "") {
+            alert("Por favor, completa ambos campos.");
+            return;
+        }
+
+        // 2. Crear nombre de usuario (unir y pasar a minúsculas)
+        const usuario = (nombre + apellido).toLowerCase();
+
+        // 3. Obtener iniciales (primer carácter y pasar a mayúsculas)
+        const iniciales = (nombre.charAt(0) + apellido.charAt(0)).toUpperCase();
+
+        // 4. Imprimir los resultados en el HTML
+        const resultadoDiv = document.getElementById('resultado');
+        resultadoDiv.innerHTML = `
+            Nombre de usuario: ${usuario}<br>
+            Iniciales (en mayúsculas): ${iniciales}
+        `;
+    }
+</script>
+
+</body>
+</html>
